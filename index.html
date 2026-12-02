@@ -1381,6 +1381,7 @@ window.CET6_NOTES = {"writing":{"001":{"id":"001","exam":"2026年6月第1套","t
         '<span class="label">' + esc(exam.label) + ' · 听力音频</span>' +
         (exam.audio ? '<audio id="l-audio" controls preload="none" src="audio/' + esc(exam.audio) + '"></audio>' : '<span class="note">音频文件未随包提供</span>') +
         '<span class="note">' + esc(audioNote) + '</span>' +
+        '<span class="note" id="audio-err" style="display:none">音频加载失败：单文件离线版不含音频，请使用在线版或 dist 目录版。</span>' +
       '</div>';
 
     var groupsHtml = '';
@@ -1399,6 +1400,11 @@ window.CET6_NOTES = {"writing":{"001":{"id":"001","exam":"2026年6月第1套","t
 
     wrap.innerHTML = head + audio + groupsHtml;
     bindQuestions(wrap, exam.id, 'listening');
+    var au = wrap.querySelector('#l-audio');
+    if (au) au.addEventListener('error', function () {
+      var er = wrap.querySelector('#audio-err');
+      if (er) er.style.display = '';
+    });
 
     wrap.querySelectorAll('[data-e]').forEach(function (b) {
       b.addEventListener('click', function () {
